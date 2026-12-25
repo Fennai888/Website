@@ -42,7 +42,17 @@ u{width:7px;height:7px;border-radius:2px}
 .night .sw{background:#e8492f}.night .sw:after{translate:14px}
 #bar:not(.open) .sw{display:none}
 #tip{position:fixed;left:calc(50% + 40px);translate:0 -50%;background:#eee;color:#222;padding:5px 10px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(orientation:landscape){#bar{left:max(48px,4vw);transform:none}}
+.it svg,.it .t{transition:scale .3s cubic-bezier(.3,1.8,.5,1),translate .3s}
+@media(hover:hover){.it:hover svg{scale:1.35}.open .it:hover .t:not(em){translate:4px 0}
+#tg:hover,.lg:hover{scale:1.12}.srch:hover{background:#ffffff2b}}
+#hl{transition:top .28s cubic-bezier(.3,1.3,.5,1),height .28s cubic-bezier(.3,1.3,.5,1),scale .2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#me{cursor:pointer}
+#ed{position:fixed;inset:0;z-index:5;background:#0008;display:grid;place-items:center;padding:16px}#ed[hidden]{display:none}
+#ed>div{width:min(300px,100%);max-height:100%;overflow:auto;display:grid;gap:10px;padding:18px;border-radius:22px;background:#2a1c1ae6;border:1px solid #fff4}
+#ed label{display:grid;gap:4px}#ed input{display:block;width:100%;background:#ffffff18;border-radius:10px;padding:8px 10px}
+#ed span{display:flex;gap:8px;justify-content:flex-end}#ed button{border:0;border-radius:14px;padding:8px 16px;font:inherit}#ok{background:#e8492f;color:#fff}
 </style></head><body>
 <div class="sc"><div class="tv"></div><div class="wd"></div><div class="tb"></div><div class="lf"></div><div class="pt"></div><div class="cu"></div></div>
 <aside id="bar"><button id="tg" aria-label="เปิดหรือพับเมนู">›</button>
@@ -50,19 +60,43 @@ u{width:7px;height:7px;border-radius:2px}
 <label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/></svg><input placeholder="Search pages" aria-label="Search pages"></label>
 <nav><div id="hl"></div><h4 class="t">Main</h4><button class="it" data-n="Dashboard"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="t">Dashboard</span></button><button class="it" data-n="Activity"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 9-12h-6z"/></svg><span class="t">Activity</span><i class="b g">12</i></button><button class="it" data-n="Wallet"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l11-3v3M15 13h2"/></svg><span class="t">Wallet</span></button><button class="it" data-n="Schedule"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span class="t">Schedule</span><i class="b d"></i></button><h4 class="t">Workspace</h4><button class="it" data-n="Messages"><svg viewBox="0 0 24 24"><path d="M21 12a9 8 0 0 1-13 7l-5 1 2-4a8 8 0 1 1 16-4z"/></svg><span class="t">Messages</span><i class="b ">3</i></button><button class="it" data-n="Projects"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span class="t">Projects</span><em class="t">⌃</em></button><div id="sub" class="t"><p><u style="background:#4ade80"></u>Website redesign</p><p><u style="background:#f87171"></u>Mobile app</p><p><u style="background:#c084fc"></u>Brand kit</p></div><h4 class="t">More</h4><button class="it" data-n="Reports"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 17l5-12 5 12z"/></svg><span class="t">Reports</span></button><button class="it" data-n="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span class="t">Settings</span></button></nav>
 <div class="foot"><button class="it" id="nm" aria-label="Night mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span class="t">Night mode</span><span class="sw"></span></button>
-<div class="row"><div class="lg" style="background:#d9c4a9;color:#333">A</div><div class="t"><b>Alex</b><small>alex@example.com</small></div></div></div></aside><div id="tip"></div>
+<div class="row" id="me" role="button" tabindex="0" aria-label="แก้ไขโปรไฟล์"><div class="lg" id="av" style="background:#d9c4a9 center/cover;color:#333">A</div><div class="t"><b id="nn">Alex</b><small id="em">alex@example.com</small></div></div></div></aside><div id="tip"></div>
+<div id="ed" hidden><div><b>แก้ไขโปรไฟล์</b>
+<label>ชื่อ<input id="in" maxlength="30"></label>
+<label>อีเมล<input id="ie" type="email" maxlength="60"></label>
+<label>รูปโปรไฟล์<input id="if" type="file" accept="image/*"></label>
+<span><button id="no">ยกเลิก</button><button id="ok">บันทึก</button></span></div></div>
 <script>
 const $=s=>document.querySelector(s),bar=$('#bar'),hl=$('#hl'),tip=$('#tip'),q=$('input');
 let cur=$('nav .it'),tm;
-const move=()=>{hl.style.top=cur.offsetTop+'px';hl.style.display=cur.hidden?'none':''};
+let st;
+const move=(el=cur)=>{clearTimeout(st);hl.style.display=el.hidden?'none':'';
+const a=hl.offsetTop,z=el.offsetTop;
+if(a!==z){hl.style.top=Math.min(a,z)+'px';hl.style.height=Math.abs(z-a)+36+'px'}
+st=setTimeout(()=>{hl.style.top=z+'px';hl.style.height='36px'},a!==z?120:0)};
+const showTip=b=>{const r=b.getBoundingClientRect();tip.textContent=b.dataset.n||'Night mode';tip.style.left=bar.getBoundingClientRect().right+10+'px';tip.style.top=r.top+r.height/2+'px';tip.style.opacity=1};
+document.querySelectorAll('.it').forEach(b=>{
+const on=()=>{if(b.dataset.n)move(b);if(!bar.classList.contains('open'))showTip(b)},off=()=>tip.style.opacity=0;
+b.onpointerenter=e=>{if(e.pointerType=='mouse')on()};b.onpointerleave=e=>{if(e.pointerType=='mouse')off()};
+b.onfocus=()=>{if(b.matches(':focus-visible'))on()};b.onblur=off});
+$('nav').onpointerleave=e=>{if(e.pointerType=='mouse')move()};
 document.querySelectorAll('nav .it').forEach(b=>b.onclick=()=>{
 cur=b;move();hl.style.scale='1.04 1.25';setTimeout(()=>hl.style.scale='',200);
 if(b.dataset.n=='Projects'){$('#sub').classList.toggle('off')}
-if(!bar.classList.contains('open')){tip.textContent=b.dataset.n;tip.style.top=b.getBoundingClientRect().top+18+'px';tip.style.opacity=1;clearTimeout(tm);tm=setTimeout(()=>tip.style.opacity=0,1200)}});
+if(!bar.classList.contains('open')){showTip(b);clearTimeout(tm);tm=setTimeout(()=>tip.style.opacity=0,1200)}});
 const filter=()=>{document.querySelectorAll('nav .it').forEach(b=>{b.hidden=!b.dataset.n.toLowerCase().includes(q.value.toLowerCase());b.style.display=b.hidden?'none':''});move()};
 q.oninput=filter;
-$('#tg').onclick=()=>{bar.classList.toggle('open');tip.style.opacity=0;if(!bar.classList.contains('open')){q.value='';filter()}setTimeout(move,60)};
+$('#tg').onclick=()=>{bar.classList.toggle('open');tip.style.opacity=0;if(!bar.classList.contains('open')){q.value='';filter()}setTimeout(()=>move(),60)};
 $('.srch').onclick=()=>{if(!bar.classList.contains('open')){$('#tg').click();q.focus()}};
 $('#nm').onclick=()=>document.body.classList.toggle('night');
 move();
+let me={n:'Alex',e:'alex@example.com',p:''},pic='';
+try{Object.assign(me,JSON.parse(localStorage.me||'{}'))}catch(e){}
+const show=()=>{$('#nn').textContent=me.n;$('#em').textContent=me.e;const a=$('#av');a.textContent=me.p?'':[...me.n][0].toUpperCase();a.style.backgroundImage=me.p?`url(${me.p})`:''};
+const edit=()=>{$('#in').value=me.n;$('#ie').value=me.e;$('#if').value='';pic=me.p;$('#ed').hidden=false};
+$('#me').onclick=edit;$('#me').onkeydown=e=>{if(e.key=='Enter')edit()};
+$('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);pic=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+$('#no').onclick=()=>$('#ed').hidden=true;
+$('#ok').onclick=()=>{me={n:$('#in').value.trim()||me.n,e:$('#ie').value.trim()||me.e,p:pic};try{localStorage.me=JSON.stringify(me)}catch(e){}show();$('#ed').hidden=true};
+show();
 </script></body></html>
